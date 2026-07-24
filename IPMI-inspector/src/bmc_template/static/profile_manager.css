@@ -595,6 +595,23 @@ body:has(> .sp-connect-page-root) {
   flex-shrink: 0;
 }
 
+button.sp-profiles-label {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 3px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+button.sp-profiles-label:hover {
+  color: var(--te-accent, #4fc3f7);
+  border-color: var(--te-border, #2a3f52);
+  background: var(--te-bg3, #0d1f2d);
+}
+
 .sp-profiles-db {
   font-size: 10px;
   color: var(--te-accent, #4fc3f7);

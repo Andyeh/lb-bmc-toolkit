@@ -7,10 +7,12 @@ _SRC = Path(__file__).resolve().parent.parent
 _ROOT = _SRC.parent
 _MODULE = _ROOT.parent.parent.parent / 'Module'  # repo root Module/
 
-for p in (_SRC, _ROOT, _MODULE):
+# Re-insert so tool SRC always wins over Module (script dir may already be on path)
+for p in (_MODULE, _ROOT, _SRC):
     p_str = str(p)
-    if p_str not in sys.path:
-        sys.path.insert(0, p_str)
+    if p_str in sys.path:
+        sys.path.remove(p_str)
+    sys.path.insert(0, p_str)
 
 from flask import Flask
 from blueprint import ipmi_bp, init_ipmi, set_url_prefix

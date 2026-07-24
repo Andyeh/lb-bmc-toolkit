@@ -26,12 +26,12 @@
       <aside class="sp-connect-profiles">
         <div class="sp-profiles-header">
           <div class="sp-profiles-top">
-            <span class="sp-profiles-label">Load Profiles</span>
+            <button type="button" class="sp-profiles-label" id="spLoadProfilesBtn" title="從 DB 載入 Profile 列表">Load Profiles</button>
             <div class="sp-profiles-actions">
               <button type="button" onclick="pm.cmdOpenDb()">📂 Open</button>
             </div>
           </div>
-          <div class="sp-profiles-db" id="spProfilesDb" title="">載入中…</div>
+          <div class="sp-profiles-db" id="spProfilesDb" title="">尚未載入</div>
         </div>
         <div class="profile-cards" id="{{ cp_cards_id }}"></div>
       </aside>

@@ -8,15 +8,19 @@ from .connection_test import set_serial_session_tester, preflight_connection_tes
 
 
 def get_default_db_path() -> Path:
-    """All tools point to ToolEntry's DB so profiles are shared across tools."""
+    """Prefer ToolEntry shared DB; if ToolEntry is absent, use tool-local profiles.db."""
     env = os.environ.get('PROFILE_DB')
     if env:
         return Path(env)
     if getattr(sys, 'frozen', False):
         # Frozen EXE: DB next to the executable
         return Path(sys.executable).parent / 'profiles.db'
-    repo = Path(__file__).resolve().parents[3]  # <repo>/<tool>/src/bmc_template/
-    return repo / 'ToolEntry' / 'profiles.db'
+    here = Path(__file__).resolve()
+    # <repo>/<tool>/src/bmc_template/ → parents[3]=repo, parents[2]=tool
+    tool_entry = here.parents[3] / 'ToolEntry'
+    if tool_entry.is_dir():
+        return tool_entry / 'profiles.db'
+    return here.parents[2] / 'profiles.db'
 
 
 def register_jinja_templates(app):

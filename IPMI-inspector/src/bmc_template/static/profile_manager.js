@@ -25,13 +25,38 @@ class ProfileManager {
   }
 
   /**
-   * 公版 Connect 頁初始化：右側 Load Profiles + 卡片連線 + 左側儲存 Profile。
+   * 公版 Connect 頁初始化：右側 Load Profiles（需手動點擊才載入）+ 左側儲存 Profile。
    */
   initConnectPage({ cardsId, onConnect, collectProfileData }) {
     this._collectProfileData = collectProfileData || null;
     this.onConnect = onConnect || null;
+    this._cardsContainerId = cardsId;
+    this._cardsOptions = { onConnect };
     this._wireSaveNewProfileBtn();
-    return this.renderCards(cardsId, { onConnect });
+    this._wireLoadProfilesBtn();
+    this._showCardsIdle();
+  }
+
+  _wireLoadProfilesBtn() {
+    const btn = document.getElementById('spLoadProfilesBtn');
+    if (!btn || this._loadProfilesWired) return;
+    this._loadProfilesWired = true;
+    btn.addEventListener('click', () => {
+      this.renderCards(this._cardsContainerId, this._cardsOptions || {});
+    });
+  }
+
+  _showCardsIdle() {
+    const container = this._cardsContainerId
+      ? document.getElementById(this._cardsContainerId) : null;
+    if (container) {
+      container.innerHTML = '<div class="sp-no-profiles">點擊「Load Profiles」載入</div>';
+    }
+    const dbEl = document.getElementById('spProfilesDb');
+    if (dbEl) {
+      dbEl.textContent = '尚未載入';
+      dbEl.removeAttribute('title');
+    }
   }
 
   async saveNewProfileFromForm(data) {

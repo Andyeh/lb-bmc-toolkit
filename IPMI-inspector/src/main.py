@@ -33,10 +33,12 @@ _LOCK_FILE = _ROOT / 'ipmi_inspector.lock'
 LOCK_FILE = _LOCK_FILE
 _tray_icon = None
 
-for p in filter(None, (_SRC, _ROOT, _MODULE)):
+# Re-insert so tool SRC always wins over Module (script dir may already be on path)
+for p in filter(None, (_MODULE, _ROOT, _SRC)):
     p_str = str(p)
-    if p_str not in sys.path:
-        sys.path.insert(0, p_str)
+    if p_str in sys.path:
+        sys.path.remove(p_str)
+    sys.path.insert(0, p_str)
 
 from port_manager import get_free_port, write_lock, read_lock, release_lock
 from web.app import app, init_app

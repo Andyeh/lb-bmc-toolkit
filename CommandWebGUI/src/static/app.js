@@ -454,9 +454,7 @@ function _resetConnectButtons() {
 }
 
 function goHome() {
-  if (pm._cardsContainerId) {
-    pm.renderCards(pm._cardsContainerId, pm._cardsOptions || { onConnect: connectFromProfile });
-  }
+  // Keep connect form; do not auto-reload profiles (user clicks Load Profiles)
 
   if (typeof window._HUB_CREDS !== 'undefined' && window._HUB_CREDS) {
     window.location.href = '/dashboard';

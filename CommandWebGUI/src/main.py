@@ -30,10 +30,12 @@ else:
     static_folder = str(_src_path / 'static')
 
 _MODULE = base_path.parent.parent.parent / 'Module'  # repo root Module/
-for p in (_src_path, _MODULE):
+# Re-insert so tool src always wins over Module (script dir may already be on path)
+for p in (_MODULE, _src_path):
     p_str = str(p)
-    if p_str not in sys.path:
-        sys.path.insert(0, p_str)
+    if p_str in sys.path:
+        sys.path.remove(p_str)
+    sys.path.insert(0, p_str)
 
 LOCK_FILE = base_path / 'commandwebgui.lock'
 _tray_icon = None

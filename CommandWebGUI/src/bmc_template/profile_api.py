@@ -34,6 +34,7 @@ _DB_PATH: Path = Path('profiles.db')
 def init_db_at(path: Path):
     global _DB_PATH
     _DB_PATH = Path(path)
+    _DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     _run_init_db()
 
 
